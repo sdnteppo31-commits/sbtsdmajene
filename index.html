@@ -26,7 +26,7 @@ position:fixed;inset:0;z-index:2147483000;background:#fff;color:var(--tinta);fon
 #cbt .btn.utama{background:var(--biru);border-color:var(--biru);color:#fff}#cbt .btn.utama:hover{background:#094a8c}
 #cbt .btn.bahaya{color:var(--merah);border-color:#f0c4bf}#cbt .btn.bahaya:hover{background:var(--merah2)}
 #cbt .btn.mini{min-height:34px;padding:4px 11px;font-size:13px;border-radius:8px}#cbt .btn.penuh{width:100%}
-#cbt label.f{display:grid;gap:5px;font-weight:600;font-size:13.5px}
+#cbt label.f{display:grid;align-content:start;gap:5px;font-weight:600;font-size:13.5px}
 #cbt input:not([type=checkbox]):not([type=radio]),#cbt select,#cbt textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid #c9d4e2;border-radius:10px;background:#fff;font-size:15px;font-weight:400}
 #cbt input[type=checkbox],#cbt input[type=radio]{width:18px;height:18px;accent-color:var(--biru);flex:none}
 #cbt .cek{display:flex;gap:9px;align-items:center;font-weight:500;cursor:pointer;min-height:32px}
@@ -61,7 +61,7 @@ position:fixed;inset:0;z-index:2147483000;background:#fff;color:var(--tinta);fon
 #cbt .info{background:var(--biru2);padding:10px 12px;border-radius:10px;font-size:13.5px}
 /* modal & toast */
 #cbt .tirai{position:absolute;inset:0;background:rgba(16,35,63,.42);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;z-index:50}
-#cbt .dialog{background:#fff;border-radius:16px;width:min(620px,100%);max-height:100%;overflow:auto;padding:22px;display:grid;gap:16px}#cbt .dialog.sempit{width:min(430px,100%)}
+#cbt .dialog{background:#fff;border-radius:16px;width:min(620px,100%);max-height:100%;overflow:auto;padding:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}#cbt .dialog.sempit{width:min(430px,100%)}
 #cbt .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:11px 18px;border-radius:11px;z-index:90;font-weight:500;max-width:calc(100% - 32px);font-size:14px}#cbt .toast.salah{background:var(--merah)}
 /* ruang ujian */
 #cbt .ujian{position:absolute;inset:0;background:#fff;z-index:20;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -89,13 +89,25 @@ position:fixed;inset:0;z-index:2147483000;background:#fff;color:var(--tinta);fon
 #cbt .ujian header,#cbt .ujian footer{padding:10px 12px}#cbt .ujian footer .btn{padding:8px 11px}#cbt .anak footer .btn{font-size:15.5px;padding:8px 9px;min-height:52px}#cbt .ujian footer .baris{gap:6px}#cbt .ujian footer{gap:6px}#cbt .jam{font-size:18px;padding:4px 10px}
 }
 @media(prefers-reduced-motion:no-preference){#cbt .dialog,#cbt .jaga>div{animation:cbtm .18s ease-out}@keyframes cbtm{from{transform:translateY(8px);opacity:0}}}
+/* kartu peserta (layar & cetak) */
+.kp{width:92mm;max-width:100%;height:64mm;display:grid;grid-template-rows:auto 1fr auto;border:.35mm solid #c8102e;border-radius:3.5mm;overflow:hidden;background:#fff;color:#1c1c28;font:400 10.5pt/1.35 "Plus Jakarta Sans","Segoe UI",sans-serif;text-align:left;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.kp-atas{display:flex;align-items:center;gap:2.5mm;padding:1.6mm 3mm;min-height:12.500mm;background:linear-gradient(90deg,#c1122f,#ef4444);color:#fff}
+.kp-logo{width:9.500mm;height:9.500mm;flex:none;display:grid;place-items:center}.kp-logo img,.kp-logo svg{width:100%;height:100%;object-fit:contain}
+.kp-sek{font-weight:700;font-size:10.5pt;line-height:1.2}.kp-sub{font-weight:600;font-size:7.5pt;margin-top:.4mm}
+.kp-isi{display:grid;grid-template-columns:30mm 1fr;gap:3.500mm;align-items:center;padding:0 3mm}
+.kp-foto{width:30mm;height:40mm;border:.3mm dashed #8fa3bd;border-radius:1.500mm;display:grid;place-items:center;text-align:center;color:#7b8ea8;font-size:8pt}
+.kp-data{display:grid;grid-template-columns:auto auto 1fr;gap:1.300mm 1.500mm;align-items:baseline}.kp-data span{color:#44546a}.kp-data b{font-weight:700;overflow-wrap:anywhere}.kp-data b.biasa{font-weight:400}
+.kp-kaki{background:#fdecec;color:#7a1622;font-size:6.3pt;text-align:center;padding:1.2mm 1mm}
+@media screen and (max-width:480px){.kp-contoh .kp{max-width:none;zoom:.72}}
+#cbt .kp-contoh{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;background:#f4f6f9;border-radius:12px;padding:14px 8px}
 #cetak{display:none}
+@page{size:A4;margin:10mm}
 @media print{
 html,body{background:#fff!important;height:auto!important;overflow:visible!important}
 body>*{display:none!important}body>#cetak{display:block!important;font:12px/1.45 "Plus Jakarta Sans","Segoe UI",sans-serif;color:#000}
 body.sedang-ujian>#cetak{display:none!important}
 #cetak h1{font-size:17px;margin:0 0 4px}#cetak table{width:100%;border-collapse:collapse;margin:8px 0 16px}#cetak th,#cetak td{border:1px solid #777;padding:4px 6px;text-align:left}
-#cetak .kk{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cetak .kk>div{border:1px solid #444;border-radius:8px;padding:11px 13px;break-inside:avoid}#cetak .kk b.s{font:700 16px ui-monospace,Consolas,monospace;letter-spacing:.08em}
+#cetak .kp-kaki{white-space:nowrap}#cetak .kp-hal{display:grid;grid-template-columns:92mm 92mm;grid-auto-rows:64mm;gap:5mm 6mm;break-after:page}#cetak .kp-hal:last-child{break-after:auto}
 }
 </style>
 </head>
@@ -397,7 +409,9 @@ async function bacaXLSX(file) { // membaca lembar pertama menjadi baris teks
   T(sh, "row").forEach((r, i) => { const o = []; T(r, "c").forEach((c, j) => { const h = (c.getAttribute("r") || "").replace(/\d/g, ""), k = h ? [...h].reduce((n, x) => n * 26 + x.charCodeAt(0) - 64, 0) - 1 : j, t = c.getAttribute("t"), n = T(c, "v")[0]?.textContent ?? ""; if (k < 10) o[k] = (t === "s" ? S2[+n] ?? "" : t === "inlineStr" ? gabung(c) : n).trim(); }); hasil[(+r.getAttribute("r") || i + 1) - 1] = Array.from(o, x => x ?? ""); });
   return Array.from(hasil, x => x ?? []);
 }
-function cetak(html) { areaCetak.innerHTML = html; window.print(); }
+async function cetak(html) { areaCetak.innerHTML = html; await Promise.all([...areaCetak.querySelectorAll("img")].map(i => i.decode().catch(() => { }))); window.print(); }
+const kartuPeserta = p => `<div class="kp"><div class="kp-atas"><span class="kp-logo">${/^data:image\//.test(S.atur.logo) ? `<img src="${esc(S.atur.logo)}" alt="">` : LOGO}</span><div><div class="kp-sek">${esc(p.namaSekolah)}</div><div class="kp-sub">KARTU PESERTA • Computer Based Test</div></div></div>
+<div class="kp-isi"><div class="kp-foto">Foto<br>3×4</div><div class="kp-data">${[["Nama", p.nama], ["Kelas", p.kelas], ["Username", p.nomor], ["Password", p.sandi]].map(([a, b]) => `<span>${a}</span><span>:</span><b${a === "Kelas" ? ' class="biasa"' : ""}>${esc(b)}</b>`).join("")}</div></div><div class="kp-kaki">Gunakan Username dan Password ini untuk masuk ujian. Jaga kerahasiaan kartu.</div></div>`;
 
 /* ===== LAPISAN DATA: dua jalur terpisah ketat ===== */
 let D; // antarmuka data aktif
@@ -490,7 +504,7 @@ const ujianTerlihat = async () => { let u = await D.list("ujian", []); if (!kab(
 
 /* ===== MASUK & KELUAR ===== */
 async function pasangSiswa(uid, hash) {
-  const l = await D.get("loginPeserta", hash); if (!l) throw Error("Nomor peserta atau password salah.");
+  const l = await D.get("loginPeserta", hash); if (!l) throw Error("Username atau password salah.");
   await D.batch([["set", "ikatan", uid, { pesertaId: l.pesertaId, hash, waktu: TS }]]);
   const t0 = Date.now(), [ik, p] = await Promise.all([D.get("ikatan", uid), D.get("peserta", l.pesertaId)]); if (!p) throw Error("Data peserta tidak ditemukan. Hubungi pengawas.");
   if (Math.abs(ik.waktu - t0) > 20000) S.selisih = ik.waktu - t0; else S.selisih = 0; // koreksi jam perangkat yang keliru
@@ -506,7 +520,7 @@ function halMasuk(tab = "siswa", galat = "") {
   <div class="merek" style="padding:0">${LOGO}<div>CBT SD Kabupaten Majene<small>${esc([S.atur.kegiatan, S.atur.tahun].filter(Boolean).join(" · ") || "Ujian berbasis komputer kelas 1–6")}</small></div></div>
   <div class="tab"><button type="button" class="${tab === "siswa" ? "aktif" : ""}" data-a="tabMasuk" data-t="siswa">Siswa</button><button type="button" class="${tab === "admin" ? "aktif" : ""}" data-a="tabMasuk" data-t="admin">Admin</button></div>
   ${galat ? `<div class="galat" role="alert">${esc(galat)}</div>` : ""}
-  ${tab === "siswa" ? `<form data-f="masukSiswa" class="tumpuk"><label class="f">Nomor peserta<input name="nomor" inputmode="numeric" autocomplete="off" required></label><label class="f">Password<input name="sandi" type="password" autocomplete="off" autocapitalize="none" required></label><button class="btn utama">Masuk</button></form>`
+  ${tab === "siswa" ? `<form data-f="masukSiswa" class="tumpuk"><label class="f">Username (nomor peserta)<input name="nomor" inputmode="numeric" autocomplete="off" required></label><label class="f">Password<input name="sandi" type="password" autocomplete="off" autocapitalize="none" required></label><button class="btn utama">Masuk</button></form>`
       : `<form data-f="masukAdmin" class="tumpuk"><label class="f">Email<input name="email" type="email" autocomplete="username" required></label><label class="f">Password<input name="sandi" type="password" autocomplete="current-password" required></label><button class="btn utama">Masuk</button></form>`}
   ${IS_PREVIEW ? `<div class="info"><b>Mode Preview.</b> ${tab === "siswa" ? "Kelas 5: <b>0795001</b> / <b>bahari</b> (token MAJENE).<br>Kelas 2: <b>0792001</b> / <b>sandeq</b> (token GUGUS2)." : "<b>admin@demo.id</b> / <b>demo123</b>"}</div>` : ""}</div></div>`;
 }
@@ -624,8 +638,8 @@ const V = {
   async atur() {
     const p = { kabupaten: "Admin kabupaten", gugus: "Admin gugus", sekolah: "Admin sekolah" };
     let h = kepala("Pengaturan & Akun", esc(p[S.aku.peran]) + (gug() ? " · " + esc(namaGug(S.aku.gugusId)) : S.aku.peran === "sekolah" ? " · " + esc(namaSek(S.aku.npsn)) : "")) + `<div class="kartu baris antara"><div><h2>Akun saya</h2><p class="redup">${esc(S.aku.nama)} · ${esc(S.aku.email)}</p></div><div class="baris"><button type="button" class="btn" data-a="emailSandi" data-e="${esc(S.aku.email)}">Kirim email ganti password</button><button type="button" class="btn" data-a="keluar">Keluar</button></div></div>`;
-    if (!kab()) return h; const A2 = urut(await D.list("admin", []), a => a.peran + a.nama);
-    return h + `<form class="kartu tumpuk" data-f="simpanAtur"><h2>Kegiatan</h2><div class="grid2"><label class="f">Nama kegiatan<input name="kegiatan" value="${esc(S.atur.kegiatan)}" placeholder="Asesmen Sumatif Akhir Semester"></label><label class="f">Tahun ajaran<input name="tahun" value="${esc(S.atur.tahun)}" placeholder="2026/2027"></label><label class="f">Semester<select name="semester">${pilihan([["Ganjil", "Ganjil"], ["Genap", "Genap"]], S.atur.semester)}</select></label></div><div><button class="btn utama">Simpan</button></div></form>
+    if (!kab()) return h; S.v.logo = S.atur.logo || ""; const A2 = urut(await D.list("admin", []), a => a.peran + a.nama);
+    return h + `<form class="kartu tumpuk" data-f="simpanAtur"><h2>Kegiatan</h2><div class="grid2"><label class="f">Nama kegiatan<input name="kegiatan" value="${esc(S.atur.kegiatan)}" placeholder="Asesmen Sumatif Akhir Semester"></label><label class="f">Tahun ajaran<input name="tahun" value="${esc(S.atur.tahun)}" placeholder="2026/2027"></label><label class="f">Semester<select name="semester">${pilihan([["Ganjil", "Ganjil"], ["Genap", "Genap"]], S.atur.semester)}</select></label><div class="tumpuk" style="gap:8px"><label class="f">Logo di kartu peserta<input type="file" accept="image/*" data-c="logo"></label><div id="pratinjauLogo">${pratinjauLogo()}</div></div></div><div><button class="btn utama">Simpan</button></div></form>
     <div class="baris antara"><h2>Akun admin</h2><button type="button" class="btn" data-a="formAkun">Tambah akun</button></div>${tabel(["Nama", "Email", "Peran", "Cakupan", "Status", ""], A2.map(a => [`<b>${esc(a.nama)}</b>`, esc(a.email), p[a.peran], a.peran === "gugus" ? esc(namaGug(a.gugusId)) : a.peran === "sekolah" ? esc(namaSek(a.npsn)) : "Semua sekolah", a.aktif ? `<span class="lencana h">Aktif</span>` : `<span class="lencana m">Nonaktif</span>`, a.id === S.uid ? "Akun Anda" : `<button type="button" class="btn mini" data-a="aktifAkun" data-id="${a.id}" data-n="${a.aktif ? "" : 1}">${a.aktif ? "Nonaktifkan" : "Aktifkan"}</button> <button type="button" class="btn mini" data-a="emailSandi" data-e="${esc(a.email)}">Ganti password</button>`]))}`;
   },
   async ujianSaya() {
@@ -649,6 +663,7 @@ const V = {
   }
 };
 
+const pratinjauLogo = () => S.v.logo ? `<div class="baris"><img src="${esc(S.v.logo)}" alt="Logo kartu" style="height:56px"><button type="button" class="btn mini" data-a="buangLogo">Buang logo</button></div>` : `<span class="redup kecil">Belum ada logo. Kartu memakai logo aplikasi.</span>`;
 /* ===== AKSI TOMBOL ===== */
 const cari = (a, id) => a.find(x => x.id === id), tercentang = () => [...root.querySelectorAll(".plh:checked")].map(x => x.value);
 async function sinkronPeserta(npsn, ubah) { const P = await D.list("peserta", [["npsn", "==", npsn]]); await kirim(P.flatMap(p => [["update", "peserta", p.id, ubah], ...("gugusId" in ubah ? [["update", "loginPeserta", p.hash, { gugusId: ubah.gugusId }]] : [])])); }
@@ -681,7 +696,11 @@ const A = {
   ubahPeserta(d) { const p = cari(S.v.daftarPes, d.id); modal("Ubah peserta", `<form data-f="ubahPeserta" class="tumpuk"><input type="hidden" name="id" value="${p.id}"><label class="f">Nama<input name="nama" required value="${esc(p.nama)}"></label><div class="grid2"><label class="f">Kelas<select name="kelas">${pilihan(KELAS.map(k => [k, "Kelas " + k]), p.kelas)}</select></label><label class="f">L/P<select name="jk">${pilihan([["L", "Laki-laki"], ["P", "Perempuan"]], p.jk)}</select></label></div><button class="btn utama">Simpan</button></form>`, true); },
   async sandiBaru(d) { const p = cari(S.v.daftarPes, d.id); if (!await tanya("Ganti password", `Buat password baru untuk ${p.nama}? Password lama tidak berlaku lagi.`, "Ganti")) return; const sandi = buatSandi(), hash = await sidik(p.nomor, sandi); await D.batch([["del", "loginPeserta", p.hash], ["set", "loginPeserta", hash, { pesertaId: p.id, npsn: p.npsn, gugusId: p.gugusId }], ["update", "peserta", p.id, { sandi, hash }]]); await segar(); toast("Password baru: " + sandi); },
   async hapusPeserta() { const L = tercentang(); if (!L.length) return toast("Centang peserta dulu.", true); if (!await tanya("Hapus peserta", `Hapus ${L.length} peserta beserta akses loginnya? Tindakan ini tidak bisa dibatalkan.`, "Hapus", true)) return; await kirim(L.flatMap(id => [["del", "loginPeserta", cari(S.v.daftarPes, id).hash], ["del", "peserta", id]])); await segar(); toast("Peserta dihapus."); },
-  kartuLogin() { const v = S.v.pes, c = tercentang(), L = S.v.daftarPes.filter(p => c.length ? c.includes(p.id) : !v.kelas || p.kelas == v.kelas); if (!L.length) return toast("Belum ada peserta untuk dicetak.", true); cetak(`<div class="kk">${L.map(p => `<div><b>Kartu Peserta ${esc(S.atur.kegiatan || "Ujian CBT")}</b><br>${esc(p.namaSekolah)}<br><br>${esc(p.nama)}, Kelas ${p.kelas}<br>Nomor: <b class="s">${p.nomor}</b><br>Password: <b class="s">${esc(p.sandi)}</b></div>`).join("")}</div>`); },
+  kartuLogin() {
+    const v = S.v.pes, c = tercentang(), L = S.v.kartu = S.v.daftarPes.filter(p => c.length ? c.includes(p.id) : !v.kelas || p.kelas == v.kelas); if (!L.length) return toast("Belum ada peserta untuk dicetak.", true);
+    modal("Cetak kartu peserta", `<p class="redup">${L.length} kartu, kertas A4, 8 kartu per halaman (${Math.ceil(L.length / 8)} halaman).</p><div class="kp-contoh">${kartuPeserta(L[0])}</div><p class="redup kecil">Contoh kartu pertama. Di jendela cetak, pilih kertas A4 dan skala 100%. Jika warna tidak muncul, aktifkan Grafis latar belakang.${kab() ? " Logo diatur di Pengaturan & Akun." : ""}</p><button type="button" class="btn utama" data-a="cetakKartu">Cetak ${L.length} kartu</button>`);
+  },
+  cetakKartu() { return cetak(potong(S.v.kartu, 8).map(h => `<div class="kp-hal">${h.map(kartuPeserta).join("")}</div>`).join("")); },
   /* bank soal */
   async formPaket(d) { const p = d.id ? await D.get("paketSoal", d.id) : {}; modal(d.id ? "Ubah paket" : "Buat paket soal", `<form data-f="simpanPaket" class="tumpuk"><input type="hidden" name="id" value="${esc(d.id)}"><label class="f">Nama paket<input name="nama" required value="${esc(p.nama)}" placeholder="Sumatif Matematika Kelas 4"></label><label class="f">Mata pelajaran<input name="mapel" list="dMapel" required value="${esc(p.mapel)}"><datalist id="dMapel">${MAPEL.map(m => `<option value="${m}">`).join("")}</datalist></label><label class="f">Kelas<select name="kelas">${pilihan(KELAS.map(k => [k, "Kelas " + k]), p.kelas)}</select></label><button class="btn utama">Simpan</button></form>`, true); },
   bukaPaket(d) { S.v.paket = d.id; return segar(); }, tutupPaket() { S.v.paket = null; return segar(); },
@@ -693,6 +712,7 @@ const A = {
     <div class="tumpuk" style="gap:8px" data-u="pg pgk"><b class="kecil">Pilihan jawaban. Centang yang benar.</b>${[0, 1, 2, 3, 4].map(i => `<div class="baris" style="flex-wrap:nowrap"><input type="checkbox" name="kunci" value="${i}" aria-label="Opsi ${HURUF[i]} benar" ${kk.includes(i) ? "checked" : ""}><b>${HURUF[i]}</b><input name="o${i}" value="${esc(s.opsi[i])}" aria-label="Opsi ${HURUF[i]}"></div>`).join("")}</div>
     <label class="f" data-u="bs">Pernyataan ini<select name="kbs">${pilihan([["1", "Benar"], ["0", "Salah"]], s.tipe === "bs" ? (k.k ? 1 : 0) : 1)}</select></label><label class="f" data-u="isian">Jawaban yang diterima (pisahkan dengan |)<input name="kis" value="${esc(s.tipe === "isian" ? k.k : "")}" placeholder="12|dua belas"></label><button class="btn utama">Simpan soal</button></form>`); C.tipeSoal(root.querySelector("[data-c=tipeSoal]"));
   },
+  buangLogo() { S.v.logo = ""; root.querySelector("#pratinjauLogo").innerHTML = pratinjauLogo(); },
   buangGambar() { S.v.gbr = ""; root.querySelector("#pratinjau").innerHTML = ""; },
   async hapusSoal(d) { if (!await tanya("Hapus soal", "Soal dan kuncinya akan dihapus dari paket.", "Hapus", true)) return; const k = { ...S.v.k }; delete k[d.id]; await simpanPaketSoal(S.v.p.soal.filter(s => s.id !== d.id), k); await segar(); },
   imporSoal() { modal("Impor soal dari CSV", `<form data-f="imporSoal" class="tumpuk"><p class="redup">Kolom: <b>tipe; soal; A; B; C; D; E; kunci; bobot</b>. Tipe diisi pg, pgk, bs, atau isian.</p><p class="redup kecil">Kunci pg: B. Kunci pgk: A,C. Kunci bs: benar atau salah. Kunci isian: 12|dua belas.</p><div><button type="button" class="btn mini" data-a="contohCSV">Unduh contoh CSV</button></div><label class="f">File CSV<input type="file" name="file" accept=".csv,.txt" required></label><button class="btn utama">Impor</button></form>`, true); },
@@ -804,7 +824,7 @@ const F = {
     const l = lama?.lingkup || (kab() ? "kabupaten" : S.aku.gugusId), c = n => f.elements[n].checked;
     await D.batch([["set", "ujian", id, { nama: o.nama.trim(), paketId: p.id, mapel: p.mapel, kelas: p.kelas, lingkup: l, mulai: W(mulai), selesai: W(selesai), durasi: +o.durasi, batas: +o.batas, acakSoal: c("acakSoal"), acakOpsi: c("acakOpsi"), tampilNilai: c("tampilNilai"), sasaran: { tipe: o.tipe, ids }, aktif: lama?.aktif ?? true, jumlah: dipakai ? lama.jumlah : p.soal.length }], ...(dipakai ? [] : [["set", "soalUjian", id, { lingkup: l, soal: p.soal }]]), ...(lama ? [] : [["set", "tokenUjian", id, { lingkup: l, token: buatToken() }]])]); tutup(); await segar(); toast("Jadwal disimpan.");
   },
-  async simpanAtur(o) { await D.batch([["set", "pengaturan", "umum", o]]); S.atur = o; toast("Pengaturan disimpan."); },
+  async simpanAtur(o) { o.logo = S.v.logo || ""; await D.batch([["set", "pengaturan", "umum", o]]); S.atur = o; toast("Pengaturan disimpan."); },
   async simpanAkun(o) { if (o.peran === "gugus" && !o.gugusId || o.peran === "sekolah" && !o.npsn) throw Error("Pilih cakupan akun."); const uid = await D.buatAkun(o.email.trim(), o.sandi); await D.batch([["set", "admin", uid, { nama: o.nama.trim(), email: o.email.trim(), peran: o.peran, gugusId: o.peran === "gugus" ? o.gugusId : "", npsn: o.peran === "sekolah" ? o.npsn : "", aktif: true }]]); tutup(); await segar(); toast("Akun dibuat. Sampaikan email dan password awalnya."); },
   async mulaiUjian(o) {
     const u = cari(S.v.ujianku, o.id), p = S.aku, id = u.id + "_" + p.id; layarPenuh();
@@ -824,6 +844,7 @@ const C = {
     pl.innerHTML = pilihan(L.map(s => [s.npsn, `${s.nama} (${s.kecamatan})`]), L.length === 1 ? L[0].npsn : lama); root.querySelector("#jmlSekolah").textContent = L.length ? `${L.length} sekolah ditemukan` : "Tidak ada sekolah yang cocok";
   },
   semua(e) { root.querySelectorAll(".plh").forEach(x => x.checked = e.checked); },
+  async logo(e) { const f = e.files[0]; if (!f) return; const b = await createImageBitmap(f), r = Math.min(1, 240 / Math.max(b.width, b.height)), c = document.createElement("canvas"); c.width = b.width * r; c.height = b.height * r; c.getContext("2d").drawImage(b, 0, 0, c.width, c.height); S.v.logo = c.toDataURL("image/png"); root.querySelector("#pratinjauLogo").innerHTML = pratinjauLogo(); },
   async gambarSoal(e) { const f = e.files[0]; if (!f) return; const b = await createImageBitmap(f), r = Math.min(1, 640 / Math.max(b.width, b.height)), c = document.createElement("canvas"); c.width = b.width * r; c.height = b.height * r; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); S.v.gbr = c.toDataURL("image/jpeg", .72); root.querySelector("#pratinjau").innerHTML = `<img src="${S.v.gbr}" alt="Gambar soal" style="max-width:200px"> <button type="button" class="btn mini" data-a="buangGambar">Buang gambar</button>`; }
 };
 for (const k of ["sek", "pes", "aw", "has"]) C[k] = async e => { S.v[k][e.dataset.k] = e.value; await segar(); if (e.type === "search") { const n = root.querySelector(`[data-c=${k}][data-k=${e.dataset.k}]`); n?.focus(); n?.setSelectionRange(n.value.length, n.value.length); } };
