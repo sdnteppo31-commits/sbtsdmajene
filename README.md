@@ -1,2 +1,0 @@
-# sbtsdmajene
-CBT SD Majene
